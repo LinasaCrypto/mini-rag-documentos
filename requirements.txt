@@ -1,0 +1,6 @@
+anthropic>=2.25,<3
+fastapi>=0.168,<1
+uvicorn[standard]>=0.58,<1
+python-dotenv>=1.2,<2
+pypdf>=7.4,<8
+python-multipart>=0.0.37,<1

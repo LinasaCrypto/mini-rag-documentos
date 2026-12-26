@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pregunta a tus documentos</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/estilos.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <div class="contenedor">
+    <header class="cabecera">
+      <h1>Pregunta a tus documentos</h1>
+      <p>Sube tus archivos y pregunta. Cada respuesta muestra el documento y la página de donde sale.</p>
+    </header>
+    <p id="aviso" class="aviso" hidden>Modo demo: la búsqueda es real, pero la respuesta no se redacta. Agrega tu clave en <code>.env</code> para usar la IA real.</p>
+    <main class="columnas">
+      <section class="panel">
+        <h2>Tus documentos</h2>
+        <form id="subida">
+          <div class="campo">
+            <label for="archivo">PDF, TXT o MD, hasta 10 MB</label>
+            <input id="archivo" name="archivo" type="file" accept=".pdf,.txt,.md" required>
+          </div>
+          <button id="subir" class="principal">Subir documento</button>
+        </form>
+        <ul id="lista"></ul>
+        <details id="prompt">
+          <summary>Ver el prompt que recibe la IA</summary>
+          <div></div>
+        </details>
+      </section>
+      <section class="panel">
+        <form id="consulta">
+          <div class="campo">
+            <label for="ambito">Buscar en</label>
+            <select id="ambito"></select>
+          </div>
+          <label for="pregunta">Tu pregunta</label>
+          <div class="fila">
+            <input id="pregunta" minlength="3" maxlength="1000" required placeholder="¿Cuál es el plazo de entrega?">
+            <button id="preguntar">Preguntar</button>
+          </div>
+        </form>
+        <p id="error" class="error" role="alert"></p>
+        <div id="respuestas" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

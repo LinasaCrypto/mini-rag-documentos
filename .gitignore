@@ -1,0 +1,12 @@
+# Claves y configuración local: NUNCA se suben a GitHub
+.env
+
+# Entorno y archivos generados
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+datos/
+*.db
+.DS_Store
